@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+
+  --color-brand-primary: #050505;
+  --color-brand-accent: #ff0080; /* Vibrant Pink */
+}
+
+@layer base {
+  body {
+    @apply bg-[#080808] text-white antialiased font-sans selection:bg-[#ff0080] selection:text-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-white;
+  }
+}
+
+@layer utilities {
+  .glow-pink {
+    box-shadow: 0 0 30px rgba(255, 0, 128, 0.6);
+  }
+
+  .text-glow-pink {
+    text-shadow: 0 0 10px rgba(255, 0, 128, 0.5), 0 0 20px rgba(255, 0, 128, 0.3);
+  }
+  
+  .bg-glow-pink {
+    box-shadow: 0 0 15px rgba(255, 0, 128, 0.4);
+  }
+
+  .stroke-text {
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+    color: transparent;
+  }
+
+  .glass-morphism {
+    @apply backdrop-blur-xl bg-black/40 border border-white/5;
+  }
+
+  .pink-gradient {
+    background: linear-gradient(90deg, #ff0080 0%, #7928ca 100%);
+  }
+
+  .pink-button-shadow {
+    box-shadow: 0 0 20px rgba(255, 0, 128, 0.3);
+  }
+}
+
+@keyframes cursor {
+  50% { border-color: transparent; }
+}
+
+.typewriter-cursor {
+  border-right: 3px solid #ff0080;
+  animation: cursor 0.8s step-end infinite;
+}
